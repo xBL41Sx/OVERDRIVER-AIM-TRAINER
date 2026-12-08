@@ -1,0 +1,117 @@
+/* Monochrome, readable controls with lightweight visual feedback. */
+:root {
+  --mint: #777777 !important;
+  --hud-accent: #777777 !important;
+  --hud-panel: #f2f2f2 !important;
+  --line: #d2d2d2;
+  --ink: #171717;
+  --paper: #f7f7f7;
+  color-scheme: light;
+}
+
+html, body { color: var(--ink); }
+body { background: #f4f4f4; }
+header, aside, .center, .welcome, .settings-modal, .upgrade-modal { color: #202020; }
+header { border-color: #d1d1d1 !important; }
+button, select, input, .home-dock button { accent-color: #777777; }
+button { transition: background-color .12s ease, color .12s ease, transform .12s ease; }
+button:hover { filter: brightness(.93); }
+button:active { transform: translateY(1px); }
+
+/* All readable text and accents stay in black, white, or gray. */
+.live, .heading small, .range .meta, .editor > small, .editor label,
+.stats small, .lower b, .player-panel-head, .glory-metrics span,
+.welcome-heading small, .welcome-records small, .settings-dialog small,
+.settings-preview small, .reticle-editor-heading small, .roblox-profiles-heading span,
+.wave-timer { color: #666666 !important; }
+.stats strong, .heading h1, .welcome h1, .welcome h2, .mode-title { color: #171717 !important; }
+.settings-dialog, .settings-preview, .settings-controls, .settings-preview .preview-stage {
+  background: #f5f5f5 !important;
+  color: #202020 !important;
+}
+.settings-dialog { border: 1px solid #d0d0d0 !important; box-shadow: 0 18px 54px #0003 !important; }
+.settings-dialog-head, .settings-dialog-actions { border-color: #d4d4d4 !important; }
+.settings-controls input[type="range"] { accent-color: #777777; }
+input[type="range"]::-webkit-slider-thumb { background: #777777 !important; border-color: #ffffff !important; }
+input[type="range"]::-moz-range-thumb { background: #777777 !important; border-color: #ffffff !important; }
+
+/* The target and scene color pickers remain available; UI and map background colors do not. */
+#backgroundColor, #hudAccent, #hudPanel,
+#backgroundColor + *, #hudAccent + *, #hudPanel + * { display: none !important; }
+.range-customizer label:has(#backgroundColor),
+.range-customizer label:has(#hudAccent),
+.range-customizer label:has(#hudPanel) { display: none !important; }
+
+/* Training glyphs stay bare instead of sitting inside little square buttons. */
+#modeList button {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  text-align: left;
+}
+#modeList button::before, #modeList button::after { box-shadow: none !important; }
+#modeList button.active { color: #111111 !important; background: #e7e7e7 !important; }
+#modeList button:hover { background: #ededed !important; }
+
+/* Calm panels and statistics without the old bright outlines. */
+.stats > div, .lower section, .saved-score-panel, .glory-panel,
+.welcome-records, .roblox-profiles, .editor, .range, .range-customizer,
+.reticle-controls, .flick-key-controls {
+  border-color: #d3d3d3 !important;
+  box-shadow: 0 5px 18px #0000000a !important;
+}
+.stats > div { border-left-color: #888888 !important; }
+.stats strong, #score, #trackingTime, #accuracy, #bestStreak, #switches { color: #181818 !important; }
+.streak-hud { border-color: #a8a8a8 !important; background: #eeeeee !important; color: #191919 !important; }
+.streak-hud b, .streak-hud span { color: #222222 !important; }
+.roblox-profile-list a, .exercise-card, #exerciseCards button { border-color: #d1d1d1 !important; }
+.creator-credits, .dsy-home-rank, #dsyHomeRank { color: #222222 !important; }
+#dsyHomeRank * { color: #222222 !important; border-color: #aaa !important; }
+
+/* A wide play area keeps the field prominent while leaving HUD metrics visible. */
+.range .arena { min-height: clamp(390px, 58vh, 760px); }
+.range { overflow: hidden; }
+.wave-timer {
+  margin-left: auto;
+  padding: 3px 9px;
+  border: 1px solid #c8c8c8;
+  border-radius: 999px;
+  background: #f2f2f2;
+  color: #222222 !important;
+  font: 700 10px/1.4 var(--mono, monospace);
+  letter-spacing: .04em;
+}
+.wave-timer[hidden] { display: none !important; }
+
+/* Keep movement and hit feedback inexpensive on lower-end PCs. */
+.training-transition, .welcome * { animation-duration: .24s !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+@media (max-width: 900px) {
+  .range .arena { min-height: 54vh; }
+  .wave-timer { font-size: 9px; }
+}
+
+.replay-panel{margin:18px 0 24px;padding:20px;border:1px solid #4a4a4a;border-radius:12px;background:linear-gradient(145deg,#1b1b1b,#101010);color:#f4f4f4;box-shadow:0 12px 30px rgba(0,0,0,.16)}
+.replay-head{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:8px}
+.replay-head small{color:#aaa;font-size:10px;letter-spacing:.16em}
+.replay-head h3{margin:5px 0 0;font-size:19px;color:#fff}
+.replay-toggle{display:flex;align-items:center;gap:10px;color:#eee;font-size:11px;font-weight:700;letter-spacing:.08em;cursor:pointer}
+.replay-toggle input{accent-color:#fff;width:17px;height:17px}
+.replay-status{margin:8px 0;color:#c8c8c8;font-size:12px}
+.replay-status[data-state="recording"]{color:#fff}
+.replay-status[data-state="error"],.replay-status[data-state="warning"]{color:#d0d0d0}
+.replay-summary{display:grid;grid-template-columns:repeat(4,minmax(110px,1fr));gap:8px;margin:15px 0}
+.replay-metric{padding:11px 12px;border:1px solid #3f3f3f;border-radius:8px;background:#151515;min-width:0}
+.replay-metric small{display:block;color:#aaa;font-size:9px;letter-spacing:.09em}
+.replay-metric b{display:block;margin-top:5px;color:#fff;font-size:15px;overflow-wrap:anywhere}
+.replay-panel video{display:block;width:100%;max-height:70vh;aspect-ratio:16/9;background:#050505;border:1px solid #444;border-radius:8px}
+.replay-panel video[hidden],.replay-summary[hidden],.replay-actions[hidden]{display:none!important}
+.replay-actions{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
+.replay-actions button{padding:10px 15px;border:1px solid #666;border-radius:7px;background:#202020;color:#eee;font-weight:700;cursor:pointer}
+.replay-actions button:hover{background:#333}
+.replay-actions .replay-primary{background:#f2f2f2;color:#111;border-color:#f2f2f2}
+.replay-actions button:disabled{opacity:.55;cursor:wait}
+@media(max-width:700px){.replay-panel{padding:14px}.replay-summary{grid-template-columns:repeat(2,minmax(105px,1fr))}.replay-head h3{font-size:16px}}

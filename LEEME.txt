@@ -1,0 +1,14 @@
+AIM OVERDRIVE 2.1.16 — WEB OPTIMIZADA
+
+Sube todo el contenido de esta carpeta a tu hosting conservando sus subcarpetas. El index.html no funciona por sí solo.
+
+Ajustes de esta edición:
+- Se quitó el icono .ico de escritorio, que no hace falta en una web.
+- Se eliminó la descarga de fuentes externas para arrancar sin depender de Google Fonts.
+- Se limitó la resolución interna del canvas para reducir trabajo gráfico en pantallas HiDPI; el modo PC de bajos recursos queda disponible en Ajustes.
+- El análisis de trayectoria y el observador de replays ya no consultan cada fotograma cuando no hace falta.
+- La grabación automática de replay comienza desactivada; puedes activarla desde su panel si tu equipo la soporta.
+
+Tamaño aproximado del paquete completo: menos de 1 MB sin comprimir. El ZIP usa compresión. Activa GZIP/Brotli y caché estática en el hosting para que cargue todavía más rápido.
+
+No se puede prometer 60 FPS ni cero cierres en todos los dispositivos: depende del navegador, la tarjeta gráfica, la resolución, las pestañas abiertas y el sistema. El juego conserva su límite de render de 60 FPS durante las sesiones y reduce carga en reposo.
